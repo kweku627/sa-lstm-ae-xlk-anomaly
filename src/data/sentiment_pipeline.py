@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -70,7 +71,7 @@ class SentimentCollector:
     XLK_QUERY = "XLK OR 'xlk etf' OR 'technology select sector' OR 'tech stocks etf' lang:en -is:retweet"
 
     def __init__(self, bearer_token: str = None, output_dir: str = None):
-        self.bearer_token = bearer_token
+        self.bearer_token = bearer_token or os.getenv("X_BEARER_TOKEN") or os.getenv("TWITTER_BEARER_TOKEN")
         self.output_dir = Path(output_dir or config.SENTIMENT_DATA_PATH)
         self.output_dir.mkdir(parents=True, exist_ok=True)
         self.labeller = FinBERTLabeller()

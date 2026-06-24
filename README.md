@@ -14,3 +14,13 @@ Repository for the SA-LSTM-AE research project on anomalous price pattern detect
 - Python 3.10+
 - Fixed seed: `42`
 - Temporal split: `70/10/20`
+
+## Environment Variables
+
+Create a local `.env` file with your X developer credentials:
+
+- `X_BEARER_TOKEN`
+- `X_CONSUMER_KEY`
+- `X_CONSUMER_SECRET`
+
+The sentiment pipeline currently uses `X_BEARER_TOKEN` for X API access. The consumer key and secret are reserved for future authenticated workflows.
