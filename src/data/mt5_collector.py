@@ -8,6 +8,7 @@ import numpy as np
 import pandas as pd
 
 import config
+from .indicators import build_ohlcv_indicators
 
 
 np.random.seed(config.SEED)
@@ -59,25 +60,7 @@ class MT5Collector:
         return df[["timestamp", "open", "high", "low", "close", "volume"]]
 
     def engineer_features(self, df: pd.DataFrame) -> pd.DataFrame:
-        df = df.copy()
-        if df.empty:
-            return df
-
-        df["hl_range"] = (df["high"] - df["low"]) / df["open"].replace(0, np.nan)
-        df["co_change"] = (df["close"] - df["open"]) / df["open"].replace(0, np.nan)
-
-        try:
-            import pandas_ta as ta  # type: ignore
-
-            df["rsi_14"] = ta.rsi(df["close"], length=14)
-            df["sma_20"] = ta.sma(df["close"], length=20)
-            df["atr_14"] = ta.atr(df["high"], df["low"], df["close"], length=14)
-        except ImportError:
-            df["rsi_14"] = np.nan
-            df["sma_20"] = df["close"].rolling(20).mean()
-            df["atr_14"] = (df["high"] - df["low"]).rolling(14).mean()
-
-        return df.dropna(subset=["sma_20", "atr_14"]).reset_index(drop=True)
+        return build_ohlcv_indicators(df)
 
     def handle_missing_values(self, df: pd.DataFrame) -> pd.DataFrame:
         df = df.copy()

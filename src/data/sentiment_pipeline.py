@@ -11,6 +11,7 @@ import numpy as np
 import pandas as pd
 
 import config
+from .indicators import build_sentiment_indicators
 
 
 np.random.seed(config.SEED)
@@ -183,7 +184,7 @@ class SentimentCollector:
             columns={"mean": "sentiment_score", "count": "sentiment_source_count"}
         )
         df_agg["sentiment_score"] = df_agg["sentiment_score"].fillna(0)
-        return df_agg
+        return build_sentiment_indicators(df_agg)
 
     def save(self, df: pd.DataFrame, filename: str = "xlk_sentiment_labeled.csv"):
         path = self.output_dir / filename
